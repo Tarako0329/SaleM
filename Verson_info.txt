@@ -249,6 +249,7 @@ ver3.24.0-000:xampp->docker-commited
 ver3.25.0-000:phpMailer&phinx導入&原価計算-commited
 ver3.25.1-000:phpMailer&phinx導入&原価計算-commited
 ver3.25.2-000:phpMailer&phinx導入&原価計算
+ver3.25.3-000:ライブラリ更新
 	
 
 
@@ -314,3 +315,11 @@ php load_font.php ipag C:\xampp\htdocs\SaleM\css\ipag.ttf
 php load_font.php ipagp C:\xampp\htdocs\SaleM\css\ipagp.ttf
 php load_font.php Kranky C:\xampp\htdocs\SaleM\css\Kranky-Regular.ttf
 
+
+#レンタルサーバーでcomposerを更新した後のgit同期手順
+git add .
+git commit -m "ver1.33.2:ライブラリ更新"
+git fetch origin
+git merge --allow-unrelated-histories origin/master
+git remote set-url origin git@github.com:Tarako0329/SaleM.git
+git push origin master
