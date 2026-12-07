@@ -37,10 +37,10 @@ class MysqlSchemaDialect extends SchemaDialect
      */
     public function listTablesSql(array $config): array
     {
-        return [
-            'SHOW FULL TABLES FROM ' . $this->_driver->quoteIdentifier($config['database'])
-            . " WHERE TABLE_TYPE IN ('BASE TABLE', 'VIEW')"
-            , []];
+        $sql = 'SELECT TABLE_NAME FROM information_schema.TABLES
+                WHERE TABLE_SCHEMA = ? AND TABLE_TYPE IN (\'BASE TABLE\', \'VIEW\') ORDER BY TABLE_NAME';
+
+        return [$sql, [$config['database']]];
     }
 
     /**
@@ -52,10 +52,10 @@ class MysqlSchemaDialect extends SchemaDialect
      */
     public function listTablesWithoutViewsSql(array $config): array
     {
-        return [
-            'SHOW FULL TABLES FROM ' . $this->_driver->quoteIdentifier($config['database'])
-            . ' WHERE TABLE_TYPE = "BASE TABLE"'
-        , []];
+        $sql = 'SELECT TABLE_NAME FROM information_schema.TABLES
+                WHERE TABLE_SCHEMA = ? AND TABLE_TYPE = \'BASE TABLE\' ORDER BY TABLE_NAME';
+
+        return [$sql, [$config['database']]];
     }
 
     /**
@@ -800,9 +800,18 @@ SQL;
             TableSchemaInterface::TYPE_BINARY,
             TableSchemaInterface::TYPE_BIT,
         ];
+        $hasUnsigned = [
+            TableSchemaInterface::TYPE_TINYINTEGER,
+            TableSchemaInterface::TYPE_SMALLINTEGER,
+            TableSchemaInterface::TYPE_INTEGER,
+            TableSchemaInterface::TYPE_BIGINTEGER,
+            TableSchemaInterface::TYPE_FLOAT,
+            TableSchemaInterface::TYPE_DECIMAL,
+        ];
         if (!isset($typeMap[$column['type']]) && !isset($specialMap[$column['type']])) {
             $out .= ' ' . strtoupper($column['type']);
             $hasLength[] = $column['type'];
+            $hasUnsigned[] = $column['type'];
         }
         if (in_array($column['type'], $hasLength, true) && isset($column['length'])) {
             $out .= '(' . $column['length'] . ')';
@@ -828,14 +837,6 @@ SQL;
             $out .= '(' . (int)$column['precision'] . ')';
         }
 
-        $hasUnsigned = [
-            TableSchemaInterface::TYPE_TINYINTEGER,
-            TableSchemaInterface::TYPE_SMALLINTEGER,
-            TableSchemaInterface::TYPE_INTEGER,
-            TableSchemaInterface::TYPE_BIGINTEGER,
-            TableSchemaInterface::TYPE_FLOAT,
-            TableSchemaInterface::TYPE_DECIMAL,
-        ];
         if (
             in_array($column['type'], $hasUnsigned, true) &&
             isset($column['unsigned']) &&
