@@ -282,7 +282,7 @@ php vendor/bin/phinx status
 
 
 ローカルからテスト環境へ
-cd /home/pcntfsrg/public_html/SaleM/TEST
+cd /home/agqkwikz/public_html/SaleM/TEST
 git fetch --all
 git reset --hard origin/master
 php load_font.php ipag css/ipag.ttf
@@ -291,7 +291,7 @@ php load_font.php Kranky css/Kranky-Regular.ttf
 #DBマイグレーション
 php vendor/bin/phinx migrate
 
-cd /home/pcntfsrg/public_html/SaleM/WebRez
+cd /home/agqkwikz/public_html/SaleM/WebRez
 git fetch --all
 git reset --hard origin/master
 php load_font.php ipag css/ipag.ttf
@@ -300,7 +300,7 @@ php load_font.php Kranky css/Kranky-Regular.ttf
 #DBマイグレーション
 php vendor/bin/phinx migrate
 
-cd /home/pcntfsrg/public_html/SaleM/WebRez_Trial
+cd /home/agqkwikz/public_html/SaleM/WebRez_Trial
 git fetch --all
 git reset --hard origin/master
 php load_font.php ipag css/ipag.ttf
