@@ -202,7 +202,7 @@
 							</table>
 						</div>
 						<div class="overflow-y-auto border rounded ps-2 pe-2 pb-2 mt-3 position-relative" style="height: calc(100vh - 530px);">
-							<table class='table table-sm caption-top ' style='margin-top:5px;'>
+							<table class='table table-sm caption-top table-striped' style='margin-top:5px;'>
 								<caption class="pt-0">原材料リスト</caption>
 								<thead class='sticky-top table-success'>
 									<tr>
@@ -257,7 +257,7 @@
 					</div>
 					<div class='col-5'>
 						<div class="overflow-y-auto border rounded p-2" style="height: calc(100vh - 390px);">
-							<table class='table table-sm caption-top' style='margin-top:5px;'>
+							<table class='table table-sm caption-top table-striped' style='margin-top:5px;'>
 								<caption class="pt-0">１製造LOTに利用する材料<br>※使用量の単位は原材料リストに合わせる</caption>
 								<thead class='sticky-top table-info'>
 									<tr>
