@@ -48,11 +48,16 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 		}
 
 		const search_zairyou = ref('')	//材料一覧で検索する材料名
+		const search_janru = ref('')	//材料一覧で検索するジャンル
 		const zairyouMS_filtered = computed(()=>{//材料一覧で検索された材料の一覧
-			if(search_zairyou.value==''){
-				return zairyouMS.value
-			}
-			return zairyouMS.value.filter(item => item.hinmei.includes(search_zairyou.value))
+			//if(search_zairyou.value==''){
+			//	return zairyouMS.value
+			//}
+			return zairyouMS.value.filter((item) => {
+				if(search_zairyou.value){return item.hinmei.includes(search_zairyou.value)}
+				if(search_janru.value){return item.bunrui.includes(search_janru.value)}
+				else{return true}
+			})
 		})
 		const edit_zairyou_CD = ref(-1)	//材料一覧で編集する材料のindex
 		const edit_zairyou = (p_zairyouCD) =>{//材料一覧で編集する材料を選択
@@ -159,7 +164,7 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 
 			axios.post("ajax_insup_zairyouMS.php",form)//,{headers:{'Content-Tyoe':'u\multipart/form-data'}}
 			.then((response) =>{
-				alert(response.data.status)
+				//alert(response.data.status)
 				console_log(response.data)
 				csrf.value = response.data.csrf_token
 				edit_zairyou_CD.value = -1
@@ -221,8 +226,10 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			form.append("shouhinNM",edit_ShouhinMS.value[p_index].shouhinNM)
 			form.append("S_lot",edit_ShouhinMS.value[p_index].S_lot)
 			form.append("H_lot",edit_ShouhinMS.value[p_index].H_lot)
-			form.append("seizou_genka_tanka",edit_ShouhinMS.value[p_index].SEIZOU_GENKA_TANKA)
-			form.append("GENKA_TANKA",edit_ShouhinMS.value[p_index].GENKA_TANKA)
+			//form.append("seizou_genka_tanka",edit_ShouhinMS.value[p_index].SEIZOU_GENKA_TANKA)
+			form.append("seizou_genka_tanka",edit_S_genka_tanka.value[p_index])
+			//form.append("GENKA_TANKA",edit_ShouhinMS.value[p_index].GENKA_TANKA)
+			form.append("GENKA_TANKA",edit_H_genka_tanka.value[p_index])
 			form.append("G_per",edit_ShouhinMS.value[p_index].G_per)
 			form.append("hanbai_tanka",edit_ShouhinMS.value[p_index].hanbai_tanka)
 			form.append("csrf_token",csrf.value)
@@ -320,6 +327,34 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			return 0
 		} 
 
+		//tips
+		const targetRef=ref(null)
+		const targetRef2=ref(null)
+		const tiptext = computed(()=>{return is_edit_shouhin.value==true ? "":"原価を設定する商品を選択"})
+		let tooltipInstance = null;
+		let tooltipInstance2 = null;
+		const syncTooltip = async (text) => {
+			await nextTick();
+			if (!tooltipInstance) return;
+			const trimmed = (text ?? '').trim();
+			if (!trimmed) {
+				tooltipInstance.hide();
+				tooltipInstance2.show();
+				return;
+			}
+
+			// 表示中の文言を更新してから常時表示
+			tooltipInstance.setContent({ '.tooltip-inner': trimmed });
+			tooltipInstance.show();
+		};
+		const Tooltip2_hide = () =>{
+			tooltipInstance2.hide();
+		}
+		watch(tiptext, (newVal) => {
+			syncTooltip(newVal);
+		});
+
+
 		onMounted(async() => {
 			console_log('onMounted')
 			try{
@@ -328,6 +363,21 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 				console_log('get_shouhinMS succsess')
 				rtn = await get_zairyouMS()
 				console_log('get_zairyouMS succsess')
+
+				await nextTick();
+				tooltipInstance = new bootstrap.Tooltip(targetRef.value, {
+					trigger: 'manual',
+					placement: 'right',
+					customClass: 'custom-tooltip'
+				});
+        syncTooltip(tiptext.value);				
+
+				tooltipInstance2 = new bootstrap.Tooltip(targetRef2.value, {
+					trigger: 'manual',
+					placement: 'top',
+					customClass: 'custom-tooltip'
+				});
+				
 			}catch(e){
 				console_log(`onMounted ERROR:${e}`)
 			}
@@ -342,8 +392,6 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			trush_order,
 			set_shouhinNM,
 			shouhinMS_filtered,
-			//set_shouhin_Open,
-			//selected_shouhin_index,
 			set_shouhin_close,
 			is_selected,
 			select,
@@ -352,6 +400,7 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			edit_ShouhinMS,
 			//zairyouMS,
 			search_zairyou,
+			search_janru,
 			zairyouMS_filtered,
 			edit_zairyou_CD,
 			edit_zairyou,
@@ -365,6 +414,11 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			edit_hanbai_tanka,
 			save_genka,
 			save_ShouhinMS,
+
+			tiptext,
+			targetRef,
+			targetRef2,
+			Tooltip2_hide,
 		}
 	}
 })

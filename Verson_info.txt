@@ -250,7 +250,7 @@ ver3.25.0-000:phpMailer&phinx導入&原価計算-commited
 ver3.25.1-000:phpMailer&phinx導入&原価計算-commited
 ver3.25.2-000:phpMailer&phinx導入&原価計算
 ver3.25.3-000:ライブラリ更新
-	
+ver3.25.4-000:原価計算続き
 
 
 verA.BB.C.DDD

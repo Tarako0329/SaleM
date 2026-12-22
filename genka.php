@@ -63,8 +63,6 @@
 	//共通部分、bootstrap設定、フォントCND、ファビコン等
 	include 'head_bs5.php'
 	?>
-	<!--<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>--><!--read QRコードライブラリ-->
-	<!--<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.js"></script>--><!--make QRコードライブラリ-->
 	<!--ページ専用CSS-->
 	<!-- Big.js ライブラリの読み込み (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/big.js/6.2.1/big.min.js"></script>	
@@ -91,6 +89,13 @@
     	white-space: nowrap;
     	overflow: hidden;
 		}
+		.custom-tooltip {
+		  --bs-tooltip-bg: var(--bs-primary);
+		  --bs-tooltip-color: var(--bs-white);
+		}
+		.form-check-input{
+			border-color:var(--bs-danger)
+		}
 	</style>
 </head>
 <body>
@@ -106,8 +111,17 @@
 			<div class="container-fluid ps-5 pe-5">
 				<div class='row'>
 					<div class='col-12'>
-						<label class=''>商品名　　</label>
-						<div role='button' class='kokyaku_disp' data-bs-toggle='modal' data-bs-target='#ShouhinSelect'>{{saved_ShouhinMS.shouhinNM}}</div>
+						<label class=''>商品名</label>
+						<div role='button'
+							class='kokyaku_disp position-relative'
+							data-bs-toggle='modal'
+							data-bs-target='#ShouhinSelect'>
+							{{saved_ShouhinMS.shouhinNM}}
+							<div class="position-absolute top-0 end-0"
+								ref="targetRef"
+								:data-bs-title="tiptext"
+								>
+							</div>						</div>
 					</div>
 					<div class='col-12'>
 						<table class='table table-sm caption-top' style='margin-top:5px;'>
@@ -154,9 +168,9 @@
 					</div>
 
 					<div class='col-7'>
-						<div class="overflow-y-auto border rounded p-2 position-relative" style="height: calc(100vh - 390px);">
+						<div class="border rounded p-2 position-relative" style="height: 130px;">
 							<table class='table table-sm caption-top' style='margin-top:5px;'>
-								<caption class="pt-0"><br>原材料登録</caption>
+								<caption class="pt-0">原材料登録</caption>
 								<thead class='table-success'>
 									<tr>
 										<th style='width:10px;'></th>
@@ -185,9 +199,11 @@
 										<td><button class="btn btn-success p-1" @click="add_zairyouMS">登録</button></td>
 									</tr>
 								</tbody>
-
+							</table>
+						</div>
+						<div class="overflow-y-auto border rounded ps-2 pe-2 pb-2 mt-3 position-relative" style="height: calc(100vh - 530px);">
 							<table class='table table-sm caption-top ' style='margin-top:5px;'>
-								<caption class="pt-0"><br>原材料リスト</caption>
+								<caption class="pt-0">原材料リスト</caption>
 								<thead class='sticky-top table-success'>
 									<tr>
 										<th style='width:10px;'></th>
@@ -197,19 +213,21 @@
 										<th style='width:70px;'>税率</th>
 										<th style='width:auto;'>内容量</th>
 										<th style='width:50px;'>単位</th>
-										<th style='width:55px;'></th>
+										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()'>
+											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料をチェック"></div>
+										</th>
 									</tr>
-								</thead>
-								<tbody>
 									<tr class="table-warning">
 										<td></td>
 										<td>
-											<input type="text" class="form-control" v-model="search_zairyou" placeholder="ジャンル絞込" style=''>
+											<input type="text" class="form-control" v-model="search_janru" placeholder="ジャンル絞込" style=''>
 										</td>
-										<td colspan="6" class="text-center">
+										<td colspan="5" class="text-center">
 											<input type="text" class="form-control" v-model="search_zairyou" placeholder="材料名で検索" style='max-width: 50%;'>
 										</td>
 									</tr>
+								</thead>
+								<tbody>
 									<tr v-for="(list,index) in zairyouMS_filtered" :key="list.zairyouCD">
 										<template v-if="edit_zairyou_CD === list.zairyouCD">
 											<td><i class="bi bi-floppy text-success" role="button" @click="upd_zairyouMS(list.zairyouCD)"></i></td>
@@ -229,7 +247,7 @@
 											<td>{{get_zm_name(list.zeikbn)}}</td>
 											<td>{{Number(list.volum).toLocaleString()}}</td>
 											<td>{{list.unit}}</td>
-											<td><input type="checkbox" class="form-check-input" v-model="list.used" ></td>
+											<td class='text-center'><input type="checkbox" class="form-check-input" v-model="list.used" ></td>
 										</template>
 									</tr>
 
@@ -277,7 +295,7 @@
 
 	<!--商品選択-->
 	<div class='modal fade' id='ShouhinSelect' tabindex='-1' role='dialog' aria-labelledby='basicModal' aria-hidden='true'>
-		<div class='modal-dialog  modal-dialog-centered modal-sm'>
+		<div class='modal-dialog  modal-dialog-centered '>
 			<div class='modal-content' style='font-size: 1.6rem; font-weight: 600;'>
 				<div class='modal-header'>
 					<div class='modal-title' id='myModalLabel' style='text-align:center;width:100%;'>商品名入力 or 検索してリスト選択</div>
@@ -289,7 +307,7 @@
 							<div class="form-check ps-3">
 								<!--リストを選択すると:valueでセットしている商品名がv-modelのset_shouhinNMにセットされる-->
 								<input class='form-check-input' type='radio' name='sh_select' v-model='set_shouhinNM' :id='`shouhinCD_${index}`' style='border:0;display:none;' @click='select(list.shouhinNM)'>
-								<label class="form-check-label" :for='`shouhinCD_${index}`' style='font-size: 1.8rem;'>{{list.shouhinNM}}</label>
+								<label class="form-check-label" :for='`shouhinCD_${index}`' style='font-size: 1.8rem;'>{{list.shouhinNM}} \ ¥{{list.tanka.toLocaleString()}}</label>
 							</div>
 						</template>
 					</div>
