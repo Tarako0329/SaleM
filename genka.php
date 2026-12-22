@@ -306,7 +306,7 @@
 						<template v-for='(list,index) in shouhinMS_filtered' :key='list.shouhinCD'>
 							<div class="form-check ps-3">
 								<!--リストを選択すると:valueでセットしている商品名がv-modelのset_shouhinNMにセットされる-->
-								<input class='form-check-input' type='radio' name='sh_select' v-model='set_shouhinNM' :id='`shouhinCD_${index}`' style='border:0;display:none;' @click='select(list.shouhinNM)'>
+								<input class='form-check-input' type='radio' name='sh_select' :id='`shouhinCD_${index}`' style='border:0;display:none;' @click='select(list.shouhinNM)'>
 								<label class="form-check-label" :for='`shouhinCD_${index}`' style='font-size: 1.8rem;'>{{list.shouhinNM}} \ ¥{{list.tanka.toLocaleString()}}</label>
 							</div>
 						</template>
