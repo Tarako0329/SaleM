@@ -161,7 +161,7 @@
 									<td><input class="form-control" type="number" v-model="list.G_per"></td>
 									<td>{{edit_hanbai_tanka[index].toLocaleString()}}</td>
 									<td><input class="form-control" type="number" v-model="list.hanbai_tanka"></td>
-									<td><button class="btn btn-primary p-1" style='width:80px;' @click="save_ShouhinMS(index)" :disabled="!is_edit_shouhin">登録</button></td>
+									<td><button class="btn btn-primary p-1" style='width:100px;' @click="save_ShouhinMS(index)" :disabled="!is_edit_shouhin">販売価格登録</button></td>
 								</tr>
 							</tbody>
 						</table>
@@ -214,7 +214,7 @@
 										<th style='width:auto;'>内容量</th>
 										<th style='width:50px;'>単位</th>
 										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()'>
-											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料をチェック"></div>
+											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料を追加"></div>
 										</th>
 									</tr>
 									<tr class="table-warning">
@@ -247,7 +247,7 @@
 											<td>{{get_zm_name(list.zeikbn)}}</td>
 											<td>{{Number(list.volum).toLocaleString()}}</td>
 											<td>{{list.unit}}</td>
-											<td class='text-center'><input type="checkbox" class="form-check-input" v-model="list.used" ></td>
+											<td class='text-center'><button class='btn btn-sm btn-success p-0' @click="add_shouhinMS_zairyou(index)">追加</button></td>
 										</template>
 									</tr>
 
@@ -261,21 +261,23 @@
 								<caption class="pt-0">１製造LOTに利用する材料<br>※使用量の単位は原材料リストに合わせる</caption>
 								<thead class='sticky-top table-info'>
 									<tr>
-										<th style='width:50%;'>材料名</th>
+										<th style='width:15px;'></th>
+										<th style='width:45%;'>材料名</th>
 										<th style='width:20%;'>使用量</th>
 										<th style='width:10%;'></th>
 										<th style='width:20%;'>材料費</th>
 									</tr>
 								</thead>
 								<tbody>
-									<tr v-for="list in shouhinMS_zairyou" :key="list.zairyouCD">
+									<tr v-for="(list,index) in shouhinMS_zairyou" :key="list.zairyouCD">
+										<td><i class="bi bi-trash" role="button" @click="trush_shouhinMS_zairyou(index)"></i></td>
 										<td>{{list.hinmei}}</td>
 										<td><input type="text" class="form-control" v-model="list.use_volume"></td>
 										<td>{{list.unit}}</td>
 										<td>{{list.hiyou}}</td>
 									</tr>
 									<tr>
-										<td colspan="4" class="text-center"><button class="btn btn-primary p-1" style='width:80px;' @click="save_genka()" :disabled="!is_edit_shouhin">登録</button></td>
+										<td colspan="5" class="text-center"><button class="btn btn-primary p-1" style='width:90px;' @click="save_genka()" :disabled="!is_edit_shouhin">原材料登録</button></td>
 									</tr>
 								</tbody>
 							</table>

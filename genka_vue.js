@@ -50,9 +50,6 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 		const search_zairyou = ref('')	//材料一覧で検索する材料名
 		const search_janru = ref('')	//材料一覧で検索するジャンル
 		const zairyouMS_filtered = computed(()=>{//材料一覧で検索された材料の一覧
-			//if(search_zairyou.value==''){
-			//	return zairyouMS.value
-			//}
 			return zairyouMS.value.filter((item) => {
 				if(search_zairyou.value){return item.hinmei.includes(search_zairyou.value)}
 				if(search_janru.value){return item.bunrui.includes(search_janru.value)}
@@ -173,25 +170,29 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 				alert(error)
 			})
 		}
-		const trush_order = (index) =>{//注文リストの指定行を削除
-			console_log('trush_order start')
-			if(order_list.value.length<=1){
-				alert('注文リストは1行以上必要です。')
-				return
-			}
-			order_list.value.splice(index,1)
-		}
 		
 		const shouhinMS_zairyou = computed(()=>{//材料一覧でチェックされた材料の一覧
-			let zairyou = zairyouMS.value.filter(item => (item.used == true || item.used == 'true'))
-			zairyou.forEach(item => {
+			shouhinMS_zairyou_moto.value.forEach(item => {
 				const value = Big(item.value)
 				const volum = Big(item.volum)
 				const use_volume = Big(item.use_volume)
 				item.hiyou = value.div(volum).mul(use_volume).toFixed(1)
 			})
-			return zairyou
+			//return zairyou
+			return shouhinMS_zairyou_moto.value
 		})
+		const shouhinMS_zairyou_moto = ref([])
+		const add_shouhinMS_zairyou = (p_indexi) =>{
+			console_log(zairyouMS.value[p_indexi])
+			shouhinMS_zairyou_moto.value.push({...zairyouMS.value[p_indexi]})
+		}
+		const trush_shouhinMS_zairyou = (index) =>{//注文リストの指定行を削除
+			console_log('trush_shouhinMS_zairyou start')
+			if(!confirm(`${shouhinMS_zairyou_moto.value["hinmei"]}を削除しますか？`)){
+				return
+			}
+			shouhinMS_zairyou_moto.value.splice(index,1)
+		}
 
 		const total_hiyou = computed(()=>{//商品材料マスタの材料費合計
 			let total_hiyou = 0
@@ -293,7 +294,8 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 						console_log(response.data)
 						csrf.value = response.data.csrf_token
 						zairyouMS.value = response.data.zairyou_zaiko
-						is_edit_shouhin.value = true
+						shouhinMS_zairyou_moto.value = response.data.ShouhinMS_Genzairyou
+            is_edit_shouhin.value = true
 					})
 					.catch((error) =>{
 						alert(error)
@@ -389,9 +391,12 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			shouhinMS,
 			loader,
 			csrf,
-			trush_order,
+			//trush_order,
 			set_shouhinNM,
 			shouhinMS_filtered,
+			shouhinMS_zairyou_moto,
+			add_shouhinMS_zairyou,
+			trush_shouhinMS_zairyou,
 			set_shouhin_close,
 			is_selected,
 			select,

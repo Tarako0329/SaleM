@@ -27,7 +27,16 @@ if($rtn !== true){
 		$params["uid"]=$_SESSION['user_id'];
 		$params["shouhinCD"] = $_POST['shouhinCD'];
 
-		$sqlst = "SELECT * FROM ShouhinMS‗Genzairyou where `uid` = :uid and shouhinCD = :shouhinCD";
+		//$sqlst = "SELECT * FROM ShouhinMS‗Genzairyou where `uid` = :uid and shouhinCD = :shouhinCD";
+		$sqlst = "SELECT 
+			zairyou_zaiko.*
+			,IF(ShouhinMS‗Genzairyou.zairyouCD IS NULL,'false','true') as used 
+			,IF(ShouhinMS‗Genzairyou.zairyouCD IS NULL,0,ShouhinMS‗Genzairyou.use_vol) as use_volume
+			FROM ShouhinMS‗Genzairyou
+			LEFT JOIN  zairyou_zaiko 
+			on zairyou_zaiko.zairyouCD = ShouhinMS‗Genzairyou.zairyouCD
+			and ShouhinMS‗Genzairyou.shouhinCD = :shouhinCD
+			where zairyou_zaiko.`uid` = :uid ";	//trueがチェック
 		$ShouhinMS‗Genzairyou = $db->SELECT($sqlst,$params);
 
 		$sqlst = "SELECT 
@@ -52,7 +61,7 @@ $return_sts = array(
 	"MSG" => $msg
 	,"status" => $status
 	,"csrf_token" => $csrf_token
-	,"ShouhinMS‗Genzairyou" => $ShouhinMS‗Genzairyou
+	,"ShouhinMS_Genzairyou" => $ShouhinMS‗Genzairyou
 	,"zairyou_zaiko" => $zairyou_zaiko
 );
 header('Content-type: application/json');
