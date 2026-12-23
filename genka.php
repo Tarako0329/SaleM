@@ -177,7 +177,9 @@
 										<th style='width:20%;'>ジャンル</th>
 										<th style='width:30%;'>材料名</th>
 										<th style='width:auto;'>価格(税込)</th>
-										<th style='width:70px;'>税率</th>
+										<th style='width:70px;'>
+											<div class="" ref="targetRef3" data-bs-title="消費税を費用に含める場合は「非課税」を選択" role="button" @click="Tooltip3_hide()">税率</div>
+										</th>
 										<th style='width:auto;'>内容量</th>
 										<th style='width:50px;'>単位</th>
 										<th style='width:55px;'></th>
@@ -208,7 +210,7 @@
 									<tr>
 										<th style='width:10px;'></th>
 										<th style='width:20%;'>ジャンル</th>
-										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()'>
+										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()' role="button">
 											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料を追加"></div>
 										</th>
 										<th style='width:30%;'>材料名</th>

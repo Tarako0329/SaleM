@@ -184,11 +184,12 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 		const shouhinMS_zairyou_moto = ref([])
 		const add_shouhinMS_zairyou = (p_indexi) =>{
 			console_log(zairyouMS.value[p_indexi])
-			shouhinMS_zairyou_moto.value.push({...zairyouMS.value[p_indexi]})
+			//shouhinMS_zairyou_moto.value.push({...zairyouMS.value[p_indexi]})
+			shouhinMS_zairyou_moto.value.push({...zairyouMS_filtered.value[p_indexi]})
 		}
 		const trush_shouhinMS_zairyou = (index) =>{//注文リストの指定行を削除
 			console_log('trush_shouhinMS_zairyou start')
-			if(!confirm(`${shouhinMS_zairyou_moto.value["hinmei"]}を削除しますか？`)){
+			if(!confirm(`${shouhinMS_zairyou_moto.value[index]["hinmei"]}を削除しますか？`)){
 				return
 			}
 			shouhinMS_zairyou_moto.value.splice(index,1)
@@ -331,11 +332,13 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 		} 
 
 		//tips
-		const targetRef=ref(null)
-		const targetRef2=ref(null)
+		const targetRef=ref(null)//商品選択
+		const targetRef2=ref(null)//追加ボタン案内
+		const targetRef3=ref(null)//消費税について
 		const tiptext = computed(()=>{return is_edit_shouhin.value==true ? "":"原価を設定する商品を選択"})
 		let tooltipInstance = null;
 		let tooltipInstance2 = null;
+		let tooltipInstance3 = null;
 		const syncTooltip = async (text) => {
 			await nextTick();
 			if (!tooltipInstance) return;
@@ -352,6 +355,9 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 		};
 		const Tooltip2_hide = () =>{
 			tooltipInstance2.hide();
+		}
+		const Tooltip3_hide = () =>{
+			tooltipInstance3.hide();
 		}
 		watch(tiptext, (newVal) => {
 			syncTooltip(newVal);
@@ -380,7 +386,12 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 					placement: 'top',
 					customClass: 'custom-tooltip'
 				});
-				
+				tooltipInstance3 = new bootstrap.Tooltip(targetRef3.value, {
+					trigger: 'manual',
+					placement: 'top',
+					customClass: 'custom-tooltip'
+				});
+				tooltipInstance3.show();
 			}catch(e){
 				console_log(`onMounted ERROR:${e}`)
 			}
@@ -424,7 +435,9 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 			tiptext,
 			targetRef,
 			targetRef2,
+			targetRef3,
 			Tooltip2_hide,
+			Tooltip3_hide,
 		}
 	}
 })
