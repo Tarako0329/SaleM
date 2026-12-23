@@ -294,6 +294,7 @@ const REZ_APP = (p_uid,p_timeout) => createApp({
 						console_log(response.data)
 						csrf.value = response.data.csrf_token
 						zairyouMS.value = response.data.zairyou_zaiko
+						shouhinMS_zairyou_moto.value = []
 						shouhinMS_zairyou_moto.value = response.data.ShouhinMS_Genzairyou
             is_edit_shouhin.value = true
 					})
