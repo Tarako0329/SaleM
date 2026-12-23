@@ -208,14 +208,14 @@
 									<tr>
 										<th style='width:10px;'></th>
 										<th style='width:20%;'>ジャンル</th>
+										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()'>
+											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料を追加"></div>
+										</th>
 										<th style='width:30%;'>材料名</th>
 										<th style='width:auto;'>価格(税込)</th>
 										<th style='width:70px;'>税率</th>
 										<th style='width:auto;'>内容量</th>
 										<th style='width:50px;'>単位</th>
-										<th rowspan="2" style='width:55px;' class="position-relative" @click='Tooltip2_hide()'>
-											<div class="position-absolute bottom-0 start-50" ref="targetRef2" data-bs-title="利用する材料を追加"></div>
-										</th>
 									</tr>
 									<tr class="table-warning">
 										<td></td>
@@ -242,12 +242,12 @@
 										<template v-else>
 											<td><i class="bi bi-pencil-square text-success" role="button" @click="edit_zairyou(list.zairyouCD)"></i></td>
 											<td>{{list.bunrui}}</td>
+											<td class='text-center'><button class='btn btn-sm btn-success p-0' @click="add_shouhinMS_zairyou(index)">追加</button></td>
 											<td>{{list.hinmei}}</td>
 											<td>{{Number(list.value).toLocaleString()}}</td>
 											<td>{{get_zm_name(list.zeikbn)}}</td>
 											<td>{{Number(list.volum).toLocaleString()}}</td>
 											<td>{{list.unit}}</td>
-											<td class='text-center'><button class='btn btn-sm btn-success p-0' @click="add_shouhinMS_zairyou(index)">追加</button></td>
 										</template>
 									</tr>
 
