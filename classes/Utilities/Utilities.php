@@ -4,6 +4,9 @@ namespace classes\Utilities;
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception as PHPMailerException;
+use Random\Engine;
+use Random\Engine\Secure;
+use Random\Randomizer;
 
 
 /**
@@ -169,5 +172,47 @@ class Utilities {
 		self::log_writer($subject,$msg);
 		self::send_mail(SYSTEM_NOTICE_MAIL,"【".EXEC_MODE."：異常】".APP_NAME." ".$subject,$msg,EXEC_MODE."-".APP_NAME);
 	}
+	public static function str_bool(bool $value): string {
+		// =========================================================
+		// bool値を文字列に変換
+		// =========================================================
+		return $value ? "true" : "false";
+	}
+	/**
+	 * PHP 8.3以降向け：GUID / UUID v4 形式のユニークキーを生成する
+	 */
+	public static function generateGuid(bool $uppercase = false,bool $hyphens = true,?Engine $engine = null): string {
+		/*
+		* @param bool $uppercase 大文字にする場合は true、小文字にする場合は false
+	 	* @param bool $hyphens ハイフンを含める場合は true、含めない場合は false
+	 	* @param Engine|null $engine 乱数エンジン（省略時は暗号学的に安全な Secure を使用）
+	 	* @return string
+		*/
+    $randomizer = new Randomizer($engine ?? new Secure());
+
+    // 16バイト（128ビット）の乱数を取得
+    $bytes = $randomizer->getBytes(16);
+
+    // UUID v4 の仕様に合わせてバージョン（4）とバリアント（10xxxxxx）を設定
+    $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+    $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+
+    $hex = bin2hex($bytes);
+
+    if ($hyphens) {
+        $guid = sprintf(
+            '%s-%s-%s-%s-%s',
+            substr($hex, 0, 8),
+            substr($hex, 8, 4),
+            substr($hex, 12, 4),
+            substr($hex, 16, 4),
+            substr($hex, 20, 12)
+        );
+    } else {
+        $guid = $hex;
+    }
+
+    return $uppercase ? strtoupper($guid) : strtolower($guid);
+	}	
 }
 ?>

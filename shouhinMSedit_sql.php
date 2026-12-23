@@ -66,27 +66,8 @@ try{
 	$params["hyoujiKBN1"]=$_POST["hyoujiKBN1"];
 	
 	$sqlstr="INSERT into ShouhinMS(uid,shouhinCD,shouhinNM,tanka,tanka_zei,zeiritu,zeiKBN,utisu,tani,genka_tanka,hyoujiKBN1) values(:uid,:shouhinCD,:shouhinNM,:tanka,:zeitanka,:zeiritu,:zeiKBN,:utisu,:tani,:genka_tanka,:hyoujiKBN1)";
-	/*
-	$stmt = $pdo_h->prepare($sqlstr);
-	$stmt->bindValue("uid", $params["uid"], PDO::PARAM_INT);
-	$stmt->bindValue("shouhinCD", $params["shouhinCD"], PDO::PARAM_INT);
-	$stmt->bindValue("shouhinNM", $params["shouhinNM"], PDO::PARAM_STR);
-	$stmt->bindValue("tanka", $params["tanka"], PDO::PARAM_INT);
-	$stmt->bindValue("zeitanka", $params["zeitanka"], PDO::PARAM_INT);
-	$stmt->bindValue("zeiritu", $params["zeiritu"], PDO::PARAM_INT);
-	$stmt->bindValue("zeiKBN", $params["zeiKBN"], PDO::PARAM_INT);
-	$stmt->bindValue("utisu", $params["utisu"], PDO::PARAM_INT);
-	$stmt->bindValue("tani", $params["tani"], PDO::PARAM_STR);
-	$stmt->bindValue("genka_tanka", $params["genka_tanka"], PDO::PARAM_INT);
-	$stmt->bindValue("hyoujiKBN1", $params["hyoujiKBN1"], PDO::PARAM_STR);
 
-	$sqllog .= rtn_sqllog($sqlstr,$params);
-	$stmt->execute();
-	$pdo_h->commit();
-	$sqllog .= rtn_sqllog("commit",[]);
-	sqllogger($sqllog,0);
-	*/
-	$db->UP_DEL_EXEC(
+	$db->SQL_EXEC(
 		$sqlstr,
 		$params
 	);
@@ -95,11 +76,6 @@ try{
 	$result['success'] = true;
 	$result['message'] = "商品が正常に登録されました。";
 }catch(\Throwable $e){
-	/*$pdo_h->rollBack();
-	$sqllog .= rtn_sqllog("rollBack",[]);
-	sqllogger($sqllog,$e);
-	log_writer2(basename(__FILE__)."[\$_POST]",$_POST,"lv0");
-	*/
 	$db->Exception_rollback($e,"商品マスタの登録でエラーが発生しました。");
 	$_SESSION["MSG"] = "登録が失敗しました。";
 	$result['success'] = false;

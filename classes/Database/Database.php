@@ -22,6 +22,7 @@ class Database {
     private ?PDO $pdo = null;
     private string $log = "";
     private string $sql = ""; //ロールバック時にエラーの原因となったSQLを記録するためのプロパティ
+    private int $depth = 0;//トランザクションのネスト管理
 
     public function __construct() {
         // 本来は config.php の定数などを使用します
@@ -163,7 +164,7 @@ class Database {
       return $stmt -> execute($filteredData);
     }
 
-    public function UP_DEL_EXEC(string $sql,array $data=[]):string|bool{
+    public function SQL_EXEC(string $sql,array $data=[]):string|bool{
       /*
       引数サンプル
       $sql = "Update TableName set col1 = :col1 where col2 = :col2";
@@ -220,13 +221,23 @@ class Database {
     }
 
     public function begin_tran():void{
-      $this->log .= "start transaction;\n";
-      $this->connect()->beginTransaction();
+      if($this->depth===0){
+        $this->log .= "start transaction;\n";
+        $this->connect()->beginTransaction();
+      }else{
+        $this->log .= "--started transaction lv".$this->depth.";\n";
+      }
+      $this->depth++;
     }
     public function commit_tran():void{
-      $this->log .= "commit;\n";
-      $this->connect()->commit();
-      $this->exec_log();
+      $this->depth--;
+      if($this->depth===0){
+        $this->log .= "commit;\n";
+        $this->connect()->commit();
+        $this->exec_log();
+      }else{
+        $this->log .= "--not commit:呼び出し元のトランザクションが有効です。 transaction lv".$this->depth.";\n";
+      }
     }
     public function rollback_tran($msg=""):string{
       $msg = var_export($msg, true); //配列やオブジェクトも文字列化してログに出力できるようにする
@@ -236,6 +247,7 @@ class Database {
         $this->log .= "rollback;\n";
         $this->log .= "/*ERROR SQL:[".$this->sql.";]*/\n";
         $pdo->rollback();
+        $this->depth = 0;
       }else{
         $return_msg = "/*トランザクション中ではないためrollbackはスキップされました。*/\n";
         $this->log .= $return_msg;

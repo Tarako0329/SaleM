@@ -49,7 +49,7 @@ if($rtn !== true){
 			$sqlstr = "INSERT INTO zairyou_zaiko(`uid`,bunrui,hinmei,`value`,zeikbn,volum,unit) values(:uid,:bunrui,:hinmei,:value,:zeikbn,:volum,:unit)";
 		}
 
-		$return = $db->UP_DEL_EXEC($sqlstr,$params);
+		$return = $db->SQL_EXEC($sqlstr,$params);
 
 		$db->commit_tran();
 

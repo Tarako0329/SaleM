@@ -49,7 +49,7 @@ if($rtn !== true){
 		}
 
 		U::log("\$params",$params);
-		$return = $db->UP_DEL_EXEC($sqlstr,$params);
+		$return = $db->SQL_EXEC($sqlstr,$params);
 
 		$db->commit_tran();
 

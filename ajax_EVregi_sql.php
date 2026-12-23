@@ -121,27 +121,8 @@ try{
 		$params["UriageKin"] = ($row["SU"] * $row["TANKA"]);
 		$params["zeiKBN"] = $row["ZEIKBN"];
 		$params["genka_tanka"] = $row["GENKA_TANKA"];
-		$db->UP_DEL_EXEC($sqlstr,$params);
-		/*
-		$stmt->bindValue("uid",  $params["uid"], PDO::PARAM_INT);
-		$stmt->bindValue("UriageNO",  $params["UriageNO"], PDO::PARAM_INT);
-		$stmt->bindValue("UriDate",  $params["UriDate"], PDO::PARAM_STR);
-		$stmt->bindValue("insDatetime",  $params["insDatetime"], PDO::PARAM_STR);
-		$stmt->bindValue("Event",  $params["Event"], PDO::PARAM_INT);
-		$stmt->bindValue("TokuisakiNM",  $params["TokuisakiNM"], PDO::PARAM_STR);
-		$stmt->bindValue("ShouhinCD",  $params["ShouhinCD"], PDO::PARAM_STR);      //商品CD
-		$stmt->bindValue("ShouhinNM",  $params["ShouhinNM"], PDO::PARAM_STR);      //商品名
-		$stmt->bindValue("su",  $params["su"], PDO::PARAM_INT);      //数量
-		$stmt->bindValue("Utisu", $params["Utisu"], PDO::PARAM_INT);      //内数
-		$stmt->bindValue("tanka", $params["tanka"], PDO::PARAM_INT);     //単価
-		$stmt->bindValue("UriageKin", $params["UriageKin"], PDO::PARAM_INT);     //数量×単価
-		$stmt->bindValue("zeiKBN", $params["zeiKBN"], PDO::PARAM_INT);     //税区分
-		$stmt->bindValue("genka_tanka", $params["genka_tanka"], PDO::PARAM_INT);     //原価単価
+		$db->SQL_EXEC($sqlstr,$params);
 
-		$sqllog .= rtn_sqllog($sqlstr,$params);
-		$stmt->execute();
-		$sqllog .= rtn_sqllog("-- execute():正常終了",[]);
-		*/
 		$ins_cnt++;
 	}
 
@@ -159,24 +140,8 @@ try{
 			$params["ShouhinNM"] = ($row["ZEIRITU"]<>0?$row["ZEIKBNMEI"]." 消費税額":$row["ZEIKBNMEI"]);
 			$params["zei"] = $row["SHOUHIZEI"];
 			$params["zeiKBN"] = $row["ZEIKBN"];
-			$db->UP_DEL_EXEC($sqlstr_z,$params);
+			$db->SQL_EXEC($sqlstr_z,$params);
 
-			/*
-			$stmt->bindValue("uid",  $params["uid"], PDO::PARAM_INT);
-			$stmt->bindValue("UriageNO",  $params["UriageNO"], PDO::PARAM_INT);
-			$stmt->bindValue("UriDate",  $params["UriDate"], PDO::PARAM_STR);
-			$stmt->bindValue("insDatetime",  $params["insDatetime"], PDO::PARAM_STR);
-			$stmt->bindValue("Event",  $params["Event"], PDO::PARAM_INT);
-			$stmt->bindValue("TokuisakiNM",  $params["TokuisakiNM"], PDO::PARAM_STR);
-			$stmt->bindValue("ShouhinCD",  $params["ShouhinCD"], PDO::PARAM_STR);     //商品CD
-			$stmt->bindValue("ShouhinNM",  $params["ShouhinNM"], PDO::PARAM_STR);     //商品名
-			$stmt->bindValue("zei", $params["zei"], PDO::PARAM_INT);       						//消費税
-			$stmt->bindValue("zeiKBN", $params["zeiKBN"], PDO::PARAM_INT);            //税区分
-			
-			$sqllog .= rtn_sqllog($sqlstr_z,$params);
-			$stmt->execute();
-			$sqllog .= rtn_sqllog("-- execute():正常終了",[]);
-			*/
 			$ins_cnt++;
 		}
 
@@ -188,24 +153,8 @@ try{
 			$params["UriageKin"] = $row["CHOUSEIGAKU"];
 			$params["zeiKBN"] = $row["ZEIKBN"];
 			$params["zei"] = $row["ZEICHOUSEIGAKU"];
-			$db->UP_DEL_EXEC($sqlstr_c,$params);
-			/*
-			$stmt->bindValue("uid",  $params["uid"], PDO::PARAM_INT);
-			$stmt->bindValue("UriageNO",  $params["UriageNO"], PDO::PARAM_INT);
-			$stmt->bindValue("UriDate",  $params["UriDate"], PDO::PARAM_STR);
-			$stmt->bindValue("insDatetime",  $params["insDatetime"], PDO::PARAM_STR);
-			$stmt->bindValue("Event",  $params["Event"], PDO::PARAM_INT);
-			$stmt->bindValue("TokuisakiNM",  $params["TokuisakiNM"], PDO::PARAM_STR);
-			$stmt->bindValue("ShouhinCD",  $params["ShouhinCD"], PDO::PARAM_STR);     //商品CD
-			$stmt->bindValue("ShouhinNM",  $params["ShouhinNM"], PDO::PARAM_STR);     //商品名
-			$stmt->bindValue("UriageKin", $params["UriageKin"], PDO::PARAM_INT);      //売上本体調整額
-			$stmt->bindValue("zeiKBN", $params["zeiKBN"], PDO::PARAM_INT);            //税区分
-			$stmt->bindValue("zei", $params["zei"], PDO::PARAM_INT);    			        //税調整額
-			
-			$sqllog .= rtn_sqllog($sqlstr_c,$params);
-			$stmt->execute();
-			$sqllog .= rtn_sqllog("-- execute():正常終了",[]);
-			*/
+			$db->SQL_EXEC($sqlstr_c,$params);
+
 			$ins_cnt++;
 		}
 	}
@@ -228,34 +177,12 @@ try{
 		$params["temp"] = $_POST['temp'];
 		$params["feels_like"] = $_POST['feels_like'];
 		$params["icon"] = $_POST['icon'];
-		$db->UP_DEL_EXEC($sqlstr,$params);
+		$db->SQL_EXEC($sqlstr,$params);
 
-		/*
-		$stmt = $pdo_h->prepare($sqlstr);
-		$stmt->bindValue("uid",  $params["uid"], PDO::PARAM_INT);
-		$stmt->bindValue("UriNo",  $params["UriNo"], PDO::PARAM_INT);
-		$stmt->bindValue("lat",  $params["lat"], PDO::PARAM_INT);
-		$stmt->bindValue("lon",  $params["lon"], PDO::PARAM_INT);
-		$stmt->bindValue("MUNI",  $params["MUNI"], PDO::PARAM_STR);
-		$stmt->bindValue("address",  $params["address"], PDO::PARAM_STR);
-		$stmt->bindValue("weather",  $params["weather"], PDO::PARAM_STR);
-		$stmt->bindValue("description",  $params["description"], PDO::PARAM_INT);
-		$stmt->bindValue("temp",  $params["temp"], PDO::PARAM_INT);
-		$stmt->bindValue("feels_like",  $params["feels_like"], PDO::PARAM_INT);
-		$stmt->bindValue("icon",  $params["icon"], PDO::PARAM_STR);
 
-		$sqllog .= rtn_sqllog($sqlstr,$params);
-		$stmt->execute();
-		$sqllog .= rtn_sqllog("-- execute():正常終了",[]);
-		*/
 	}else{
 		log_writer2("ajax_EVregi_sql.php","Gio INSERT skip","lv3");
 	}
-	/*
-	$pdo_h->commit();
-	$sqllog .= rtn_sqllog("commit",[]);
-	sqllogger($sqllog,0);
-	*/
 
 	$db->commit_tran();
 
@@ -270,21 +197,6 @@ try{
 	echo json_encode($msg, JSON_UNESCAPED_UNICODE);
 
 }catch (\Throwable $e) {
-	/*
-	$pdo_h->rollBack();
-	$sqllog .= rtn_sqllog("rollBack",[]);
-	sqllogger($sqllog,$e);
-	
-	$emsg = $emsg."/レジ登録でERRORをCATHCしました。：".$e->getMessage();
-	$stmt = null;
-	$pdo_h = null;
-	$emsg = $emsg."/UriNO::".$UriageNO."　uid::".$_SESSION['user_id'];
-	if(EXEC_MODE!=="Local"){
-		send_mail(SYSTEM_NOTICE_MAIL,"【WEBREZ-WARNING】".basename(__FILE__)."でシステム停止",$emsg);
-	}else{
-		log_writer2("ajax.EVreg_sql.php",$emsg,"lv3");
-	}
-	*/
 	$db->Exception_rollback($e,"レジ登録でERRORをCATHCしました。");
 	$msg = array(
 		"MSG" => "登録が失敗しました。再度実行してもエラーとなる場合は、ご迷惑をおかけしますが復旧までお待ちください。エラーは管理者へ自動通知されました。"
@@ -351,7 +263,7 @@ function save_shouhinMS(array $newProductData){
 	$params["hyoujiKBN1"]="";
 
 	$sqlstr="INSERT into ShouhinMS(uid,shouhinCD,shouhinNM,tanka,tanka_zei,zeiritu,zeiKBN,utisu,tani,genka_tanka,hyoujiKBN1) values(:uid,:shouhinCD,:shouhinNM,:tanka,:zeitanka,:zeiritu,:zeiKBN,:utisu,:tani,:genka_tanka,:hyoujiKBN1)";
-	$db->UP_DEL_EXEC(
+	$db->SQL_EXEC(
 		$sqlstr,
 		$params
 	);

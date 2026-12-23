@@ -30,7 +30,7 @@ if($rtn !== true){
 		$params["shouhinCD"]=$_POST["shouhinCD"];
 
 		$sqlstr = "DELETE FROM ShouhinMS‗Genzairyou where `uid` = :uid and shouhinCD = :shouhinCD";
-		$return = $db->UP_DEL_EXEC($sqlstr,$params);
+		$return = $db->SQL_EXEC($sqlstr,$params);
 
 		$zairyou = json_decode($_POST["zairyou_list"], true);
 		U::log("zairyou", $zairyou);
@@ -42,7 +42,7 @@ if($rtn !== true){
 			$params["genka"]	= $row["hiyou"];
 
 			$sqlstr = "INSERT INTO ShouhinMS‗Genzairyou(`uid`,shouhinCD,zairyouCD,use_vol,genka) values(:uid,:shouhinCD,:zairyouCD,:use_volume,:genka)";
-			$return = $db->UP_DEL_EXEC($sqlstr,$params);
+			$return = $db->SQL_EXEC($sqlstr,$params);
 		}
 
 
