@@ -254,6 +254,7 @@ ver3.25.4-000:原価計算-commited
 ver3.26.0-000:クラス更新-commited
 ver3.27.0-000:原価計算-commited
 ver3.27.1-000:原価計算-commited
+ver3.28.0-000:ログイン処理の共通化
 
 
 verA.BB.C.DDD

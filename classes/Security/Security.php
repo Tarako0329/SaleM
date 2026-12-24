@@ -138,6 +138,21 @@ class Security {
 		}
 		return $rtn;
 	}
+	//パスワード更新
+	public function upd_password(string $new_password): bool {
+		$db = new Database();
+		$hashedPassword = $this->passEx($new_password);
+		try{
+			$db->begin_tran();
+			$db->SQL_EXEC("UPDATE syain_head SET `password`=:password WHERE `syainno` = :uid", [":password" => $hashedPassword, ":uid" => $this->uid]);
+			$db->commit_tran();
+			return true;
+		}catch(\Throwable $e){
+			$db->rollback_tran();
+			U::send_E($e,"パスワード更新に失敗", "Security::upd_password:パスワード更新に失敗しました。");
+			return false;
+		}
+	}
 	
 }
 ?>
